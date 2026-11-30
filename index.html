@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#2563eb"><link rel="manifest" href="manifest.webmanifest">
+<title>EDU AI — Teman Belajar</title>
+<style>
+:root{--blue:#2563eb;--navy:#102a56;--pale:#eff6ff;--bg:#f5f8fd;--ink:#172b4d;--muted:#64748b;--line:#e5eaf2;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+button,input,textarea,select{font:inherit}button{cursor:pointer}.app{min-height:100vh;padding-bottom:82px}
+.top{background:linear-gradient(135deg,#12336b,#2563eb);color:white;padding:22px max(20px,calc((100vw - 1080px)/2));}
+.toprow{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:.3px}
+.logo{width:39px;height:39px;border-radius:13px;background:#ffffff24;display:grid;place-items:center;font-size:22px}
+.top h1{font-size:clamp(25px,5vw,34px);line-height:1.15;margin:22px 0 7px}.top p{margin:0;color:#dce9ff}
+main{max-width:1080px;margin:auto;padding:20px}
+.searchbar{display:flex;gap:9px;background:white;border:1px solid var(--line);padding:10px 14px;border-radius:14px;margin:18px 0 22px;box-shadow:0 4px 16px #18355b08}
+.searchbar input{border:0;outline:0;flex:1;min-width:0}
+.sectionhead{display:flex;justify-content:space-between;align-items:center;margin:20px 0 12px}.sectionhead h2{font-size:19px;margin:0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tile,.card{background:white;border:1px solid var(--line);border-radius:18px;padding:17px;box-shadow:0 5px 18px #19365b08}
+.tile{display:flex;align-items:center;gap:13px;text-align:left;color:var(--ink);width:100%}.tile:hover{border-color:#9bbcff;background:#fbfdff}
+.tile .ico{width:45px;height:45px;border-radius:14px;background:var(--pale);display:grid;place-items:center;font-size:22px}
+.tile b{display:block}.tile small{display:block;color:var(--muted);margin-top:2px}
+.quick{background:var(--pale);border:1px solid #dbeafe;border-radius:20px;padding:19px;margin-bottom:22px}
+.quick h3{margin:0 0 5px}.quick p{margin:0 0 14px;color:#49617f}
+.btn{border:0;border-radius:12px;background:var(--blue);color:white;padding:11px 16px;font-weight:650}
+.btn.secondary{background:white;color:var(--blue);border:1px solid #cbdcff}.btn.ghost{background:transparent;color:var(--blue);padding:8px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.view{display:none}.view.active{display:block}
+.panelhead{background:var(--navy);color:white;padding:20px;border-radius:18px;margin-bottom:16px}.panelhead h2{margin:0 0 3px}.panelhead p{margin:0;color:#d4e2fa}
+.chatbox{min-height:230px;max-height:48vh;overflow:auto;display:flex;flex-direction:column;gap:10px;margin-bottom:12px}
+.bubble{padding:12px 14px;border-radius:15px;max-width:90%;white-space:pre-wrap}.bot{background:var(--pale);align-self:flex-start}.user{background:var(--blue);color:white;align-self:flex-end}
+.composer{display:flex;gap:8px;align-items:end}.composer textarea{resize:vertical;min-height:46px;max-height:120px;flex:1;border:1px solid var(--line);border-radius:13px;padding:11px;outline-color:var(--blue)}
+.attachrow{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.filelabel{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:11px;background:white;padding:8px 12px;color:#35506f;cursor:pointer;font-size:13px}
+input[type=file]{display:none}.hint{font-size:12px;color:var(--muted);margin:8px 0}
+.question{font-size:19px;font-weight:700;margin:16px 0}.option{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:white;border:1px solid var(--line);border-radius:13px;padding:13px;margin:8px 0;color:var(--ink)}
+.option.selected{border:1.5px solid var(--blue);background:var(--pale)}.option .letter{width:27px;height:27px;border-radius:9px;background:#edf2fa;display:grid;place-items:center;font-weight:700}
+.progress{height:7px;background:#e7edf7;border-radius:10px;overflow:hidden}.progress span{height:100%;display:block;background:var(--blue)}
+.topic{padding:15px 0;border-bottom:1px solid var(--line)}.topic:last-child{border:0}.topic b{display:block}.topic small{color:var(--muted)}
+.result{text-align:center;padding:28px 10px}.score{font-size:42px;font-weight:800;color:var(--blue)}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#ffffffed;backdrop-filter:blur(12px);border-top:1px solid var(--line);display:flex;justify-content:center;z-index:5}
+.nav{max-width:650px;width:100%;display:flex;justify-content:space-around;padding:7px 4px calc(7px + env(safe-area-inset-bottom))}
+.nav button{background:none;border:0;color:#718096;display:flex;flex-direction:column;align-items:center;gap:1px;font-size:11px;padding:5px 13px;border-radius:12px}
+.nav button.active{color:var(--blue);background:var(--pale);font-weight:700}.nav span{font-size:20px}
+.fileinfo{font-size:13px;background:#f8fafc;border:1px dashed #b8c7dc;padding:10px;border-radius:12px;margin-top:8px;display:none}
+@media(min-width:760px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.contentcols{display:grid;grid-template-columns:1.1fr .9fr;gap:15px}}
+@media(max-width:420px){main{padding:15px}.grid{gap:9px}.tile{padding:13px}.tile .ico{width:39px;height:39px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top">
+ <div class="toprow"><div class="brand"><div class="logo">🎓</div> EDU AI</div><div style="font-size:12px;color:#dce9ff">RUANG BELAJAR</div></div>
+ <h1>Belajar lebih cerdas.</h1><p>Pahami konsep, pecahkan soal, dan temukan ilmu baru.</p>
+</header>
+<main>
+<section id="home" class="view active">
+ <div class="searchbar"><span>⌕</span><input id="globalSearch" placeholder="Cari materi atau pengetahuan..."><button class="btn" onclick="searchTopics()">Cari</button></div>
+ <div class="quick"><h3>Butuh bantuan belajar?</h3><p>Tulis pertanyaan atau pilih foto dan dokumen untuk memulai.</p><button class="btn" onclick="showView('tutor')">Buka AI Tutor →</button></div>
+ <div class="sectionhead"><h2>Fitur utama</h2></div>
+ <div class="grid">
+  <button class="tile" onclick="showView('tutor')"><div class="ico">✨</div><div><b>AI Tutor</b><small>Tanya dan bahas soal</small></div></button>
+  <button class="tile" onclick="showView('quiz')"><div class="ico">📝</div><div><b>Kuis</b><small>Latihan dan nilai otomatis</small></div></button>
+  <button class="tile" onclick="showView('library')"><div class="ico">📚</div><div><b>Materi</b><small>Jelajahi mata pelajaran</small></div></button>
+  <button class="tile" onclick="showView('tutor');document.getElementById('fileInput').click()"><div class="ico">📎</div><div><b>Unggah file</b><small>Gambar dan dokumen</small></div></button>
+ </div>
+ <div class="sectionhead"><h2>Mulai dari sini</h2></div>
+ <div class="card"><b>Tips belajar efektif</b><p style="margin:6px 0;color:#64748b">Jangan hanya menghafal jawaban. Pahami informasi yang diketahui, tentukan yang ditanya, lalu pilih konsep yang tepat.</p></div>
+</section>
+
+<section id="tutor" class="view">
+ <div class="panelhead"><h2>✨ AI Tutor</h2><p>Asisten belajar untuk membantu memahami soal.</p></div>
+ <div class="card">
+  <div id="chatbox" class="chatbox"><div class="bubble bot">Halo! Tulis pertanyaan pelajaranmu. Aku akan membantu menjelaskan secara ringkas dan bertahap.\n\nCatatan: mode ini masih prototipe lokal, belum terhubung ke layanan AI online.</div></div>
+  <div class="attachrow">
+   <label class="filelabel">🖼️ Pilih gambar<input id="imageInput" type="file" accept="image/*" onchange="handleFile(this)"></label>
+   <label class="filelabel">📎 Pilih file<input id="fileInput" type="file" accept=".pdf,.txt,.doc,.docx,.ppt,.pptx,.jpg,.jpeg,.png" onchange="handleFile(this)"></label>
+  </div>
+  <div id="fileinfo" class="fileinfo"></div>
+  <div class="composer"><textarea id="prompt" placeholder="Contoh: Jelaskan hukum Archimedes..."></textarea><button class="btn" onclick="sendQuestion()">Kirim</button></div>
+  <p class="hint">File dapat dipilih dari perangkat. Analisis otomatis gambar/PDF memerlukan koneksi AI yang belum dipasang.</p>
+ </div>
+</section>
+
+<section id="quiz" class="view">
+ <div class="panelhead"><h2>📝 Latihan Kuis</h2><p>Jawab semua soal untuk melihat nilai dan pembahasan.</p></div>
+ <div class="card" id="quizCard"></div>
+</section>
+
+<section id="library" class="view">
+ <div class="panelhead"><h2>📚 Perpustakaan Ilmu</h2><p>Materi dasar berbagai mata pelajaran.</p></div>
+ <div class="searchbar"><span>⌕</span><input id="topicSearch" placeholder="Cari mata pelajaran..." oninput="renderTopics()"></div>
+ <div class="card" id="topicList"></div>
+</section>
+</main>
+<nav class="bottom"><div class="nav">
+ <button class="active" data-view="home" onclick="showView('home')"><span>⌂</span>Beranda</button>
+ <button data-view="tutor" onclick="showView('tutor')"><span>✦</span>AI Tutor</button>
+ <button data-view="quiz" onclick="showView('quiz')"><span>☷</span>Kuis</button>
+ <button data-view="library" onclick="showView('library')"><span>▤</span>Materi</button>
+</div></nav>
+</div>
+<script>
+const topics=[
+ ["Matematika","Bilangan, aljabar, geometri, statistika, dan peluang.","➗"],
+ ["IPA","Biologi, fisika, kimia, serta fenomena alam.","🧪"],
+ ["Bahasa Indonesia","Teks, struktur, kaidah kebahasaan, dan sastra.","📖"],
+ ["Pendidikan Pancasila","Pancasila, UUD 1945, persatuan, dan kewarganegaraan.","🇮🇩"],
+ ["PAI","Al-Qur'an, akhlak, fikih, sejarah Islam, dan ibadah.","☪️"],
+ ["IPS","Sejarah, geografi, ekonomi, dan kehidupan sosial.","🌏"]
+];
+function showView(id){document.querySelectorAll('.view').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===id));window.scrollTo({top:0,behavior:'smooth'});}
+function renderTopics(){let q=(document.getElementById('topicSearch')?.value||'').toLowerCase();let list=topics.filter(t=>t.join(' ').toLowerCase().includes(q));document.getElementById('topicList').innerHTML=list.length?list.map(t=>`<div class="topic"><b>${t[2]} ${t[0]}</b><small>${t[1]}</small></div>`).join(''):'Materi tidak ditemukan.';}
+function searchTopics(){document.getElementById('topicSearch').value=document.getElementById('globalSearch').value;renderTopics();showView('library');}
+renderTopics();
+
+function addBubble(text,who){let d=document.createElement('div');d.className='bubble '+who;d.textContent=text;let c=document.getElementById('chatbox');c.appendChild(d);c.scrollTop=c.scrollHeight;}
+function sendQuestion(){let el=document.getElementById('prompt'),q=el.value.trim();if(!q)return;addBubble(q,'user');el.value='';setTimeout(()=>{let response;
+let lower=q.toLowerCase();
+if(/archimedes|archimedes|apung|tenggelam/.test(lower)) response="Prinsip Archimedes: benda yang dicelupkan ke dalam fluida mendapat gaya ke atas sebesar berat fluida yang dipindahkan.\\n\\nCara memahami: 1) Tentukan volume benda yang tercelup. 2) Kalikan dengan massa jenis fluida dan gravitasi. 3) Hasilnya adalah gaya apung: Fa = ρ × g × V.\\n\\nIni penjelasan konsep umum; kirim data soal agar bisa dihitung.";
+else if(/splt|spldv|persamaan linear/.test(lower)) response="SPLDV adalah sistem dua persamaan linear dengan dua variabel. Cara umum: gunakan eliminasi atau substitusi.\\n1) Rapikan kedua persamaan. 2) Hilangkan satu variabel. 3) Cari variabel yang tersisa. 4) Substitusikan untuk memperoleh variabel kedua. 5) Periksa ke dua persamaan.";
+else if(/teks rekon|rekon/.test(lower)) response="Teks rekon menceritakan kembali pengalaman atau peristiwa secara berurutan. Struktur umumnya: orientasi (pengenalan), rangkaian peristiwa, dan reorientasi (penutup atau komentar). Ciri bahasanya antara lain kata kerja tindakan dan keterangan waktu.";
+else if(/pancasila/.test(lower)) response="Pancasila adalah dasar negara dan ideologi bangsa Indonesia. Lima silanya menjadi pedoman kehidupan berbangsa dan bernegara. Untuk menjawab soal, perhatikan kata kunci pada kasus lalu hubungkan dengan sila yang sesuai.";
+else response="Aku menerima pertanyaanmu: “"+q+"”\\n\\nUntuk menjawab dengan akurat, tentukan dulu: (1) apa yang diketahui, (2) apa yang ditanyakan, dan (3) konsep yang berkaitan.\\n\\nPenting: prototipe ini belum tersambung ke model AI, jadi belum bisa menghasilkan jawaban bebas seperti ChatGPT. Integrasi AI diperlukan untuk analisis lengkap.";
+addBubble(response,'bot');},350);}
+function handleFile(input){let f=input.files&&input.files[0];if(!f)return;let box=document.getElementById('fileinfo');box.style.display='block';box.textContent='File dipilih: '+f.name+' ('+(f.size/1024).toFixed(1)+' KB). File belum dianalisis oleh AI.';if(f.type.startsWith('image/')){let r=new FileReader();r.onload=()=>{let img=document.createElement('img');img.src=r.result;img.style.maxWidth='100%';img.style.maxHeight='180px';img.style.display='block';img.style.marginTop='8px';box.appendChild(img)};r.readAsDataURL(f)}}
+const questions=[
+ {q:"Organ tubuh yang berfungsi memompa darah adalah ...",a:["Paru-paru","Jantung","Ginjal","Hati"],c:1,e:"Jantung memompa darah ke paru-paru dan seluruh tubuh."},
+ {q:"Hasil dari 8 × 7 adalah ...",a:["54","56","64","48"],c:1,e:"8 × 7 = 56."},
+ {q:"Dasar negara Indonesia adalah ...",a:["UUD 1945","Bhinneka Tunggal Ika","Pancasila","Proklamasi"],c:2,e:"Pancasila merupakan dasar negara Indonesia."},
+ {q:"Satuan gaya dalam SI adalah ...",a:["Joule","Watt","Newton","Pascal"],c:2,e:"Gaya diukur dalam newton (N)."}
+];
+let qi=0,answers={};
+function drawQuiz(){let c=document.getElementById('quizCard');if(qi>=questions.length){let score=questions.filter((q,i)=>answers[i]===q.c).length;c.innerHTML=`<div class="result"><div style="font-size:42px">🏆</div><h2>Kuis selesai!</h2><div class="score">${Math.round(score/questions.length*100)}</div><b>${score} dari ${questions.length} benar</b><p style="color:#64748b">Pembahasan:</p></div>`+questions.map((q,i)=>`<div class="topic"><b>${i+1}. ${q.q}</b><p style="margin:5px 0;color:${answers[i]===q.c?'#15803d':'#dc2626'}">Jawabanmu: ${answers[i]===undefined?'Belum dijawab':q.a[answers[i]]} · Kunci: ${q.a[q.c]}</p><small>${q.e}</small></div>`).join('')+`<button class="btn" style="margin-top:16px" onclick="restartQuiz()">Ulangi kuis</button>`;return;}
+let q=questions[qi];c.innerHTML=`<b style="color:#2563eb">SOAL ${qi+1} DARI ${questions.length}</b><div class="progress" style="margin:10px 0 18px"><span style="width:${(qi+1)/questions.length*100}%"></span></div><div class="question">${q.q}</div>`+q.a.map((a,i)=>`<button class="option ${answers[qi]===i?'selected':''}" onclick="chooseAnswer(${i})"><span class="letter">${'ABCD'[i]}</span>${a}</button>`).join('')+`<button class="btn" style="width:100%;margin-top:15px" ${answers[qi]===undefined?'disabled':''} onclick="nextQuestion()">${qi===questions.length-1?'Lihat hasil':'Soal berikutnya'}</button>`;}
+function chooseAnswer(i){answers[qi]=i;drawQuiz();}
+function nextQuestion(){if(answers[qi]===undefined)return;qi++;drawQuiz();}
+function restartQuiz(){qi=0;answers={};drawQuiz();}
+drawQuiz();
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) { navigator.serviceWorker.register('./service-worker.js').catch(()=>{}); }
+</script>
+</body></html>
